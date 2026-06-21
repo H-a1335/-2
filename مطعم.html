@@ -1,0 +1,585 @@
+Hosam Asad, [21/6/2026 4:20 ص]
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مطعم حسام | للأكل الشعبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:    #B8860B;
+    --gold-lt: #D4A017;
+    --cream:   #FAF5EC;
+    --brown:   #3B2314;
+    --smoke:   #F0E8D8;
+    --charcoal:#1A1008;
+    --muted:   #7A6248;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(26,16,8,0.95);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 64px;
+    border-bottom: 1px solid rgba(184,134,11,.3);
+  }
+  .nav-logo {
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    color: var(--gold-lt);
+    letter-spacing: .03em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--smoke); font-size: .9rem; text-decoration: none;
+    font-weight: 300; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold-lt); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--charcoal);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 6rem 5vw 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 40%, rgba(184,134,11,.12) 0%, transparent 70%);
+  }
+  /* decorative Arabic pattern border */
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-lt), var(--gold), transparent);
+  }
+  .hero-eyebrow {
+    font-size: .8rem; letter-spacing: .25em; color: var(--gold-lt);
+    text-transform: uppercase; margin-bottom: 1.2rem;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(3rem, 10vw, 7rem);
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--gold-lt); }
+  .hero-sub {
+    color: rgba(255,255,255,.55);
+    font-size: 1.1rem;
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.8;
+  }
+  .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    padding: .85rem 2rem; border-radius: 3px; font-family: 'Cairo', sans-serif;
+    font-size: .95rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    transition: all .25s;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--charcoal); border: none;
+  }
+  .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: #fff;
+    border: 1px solid rgba(255,255,255,.35);
+  }
+  .btn-outline:hover { border-color: var(--gold-lt); color: var(--gold-lt); }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 6rem 5vw; }
+  .section-label {
+    display: inline-block;
+    font-size: .75rem; letter-spacing: .2em; color: var(--gold);
+    text-transform: uppercase; font-weight: 700;
+    border-bottom: 1px solid var(--gold); padding-bottom: 4px;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    color: var(--muted); font-weight: 300; line-height: 1.9; max-width: 560px;
+  }
+
+  /* ─── ABOUT ─── */
+  .about {
+    background: var(--smoke);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+    align-items: center;
+  }
+  .about-img {
+
+Hosam Asad, [21/6/2026 4:20 ص]
+aspect-ratio: 4/5;
+    background: var(--charcoal);
+    border-radius: 2px;
+    display: grid; place-items: center;
+    font-size: 6rem;
+    color: var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-img::after {
+    content: '';
+    position: absolute; inset: 12px;
+    border: 1px solid rgba(184,134,11,.35);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .stats { display: flex; gap: 2rem; margin-top: 2.5rem; }
+  .stat-num {
+    font-family: 'Amiri', serif; font-size: 2.2rem; color: var(--gold); display: block;
+  }
+  .stat-label { font-size: .8rem; color: var(--muted); font-weight: 300; }
+
+  /* ─── MENU ─── */
+  .menu { background: var(--cream); }
+  .menu-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .menu-tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .tab {
+    padding: .5rem 1.2rem; border-radius: 100px; border: 1px solid #ccc;
+    background: transparent; cursor: pointer; font-family: 'Cairo', sans-serif;
+    font-size: .85rem; color: var(--muted); transition: all .2s;
+  }
+  .tab.active, .tab:hover {
+    background: var(--gold); color: var(--charcoal); border-color: var(--gold); font-weight: 600;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .menu-card {
+    background: #fff;
+    border: 1px solid rgba(184,134,11,.15);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: box-shadow .25s, transform .25s;
+  }
+  .menu-card:hover { box-shadow: 0 8px 32px rgba(59,35,20,.12); transform: translateY(-4px); }
+  .menu-card-img {
+    height: 160px; background: var(--smoke);
+    display: grid; place-items: center; font-size: 3.5rem;
+  }
+  .menu-card-body { padding: 1.2rem; }
+  .menu-card-name { font-weight: 700; font-size: 1.05rem; margin-bottom: .3rem; }
+  .menu-card-desc { font-size: .85rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+  .menu-card-footer { display: flex; justify-content: space-between; align-items: center; }
+  .price { font-family: 'Amiri', serif; font-size: 1.2rem; color: var(--gold); font-weight: 700; }
+  .add-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--charcoal); color: var(--gold-lt);
+    border: none; cursor: pointer; font-size: 1.3rem; line-height: 1;
+    display: grid; place-items: center; transition: background .2s;
+  }
+  .add-btn:hover { background: var(--gold); color: var(--charcoal); }
+
+  /* ─── ORDER ─── */
+  .order-section {
+    background: var(--charcoal);
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+    align-items: start;
+  }
+  .order-section .section-title { color: #fff; }
+  .order-section .section-desc { color: rgba(255,255,255,.5); }
+  .order-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: .4rem; }
+  .form-group label { font-size: .8rem; color: rgba(255,255,255,.6); font-weight: 300; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 3px; padding: .75rem 1rem;
+    color: #fff; font-family: 'Cairo', sans-serif; font-size: .9rem;
+    outline: none; transition: border-color .2s;
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold-lt); }
+  .form-group select option { background: var(--charcoal); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .order-submit {
+    background: var(--gold); color: var(--charcoal);
+    border: none; padding: 1rem; border-radius: 3px;
+    font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: background .2s, transform .2s;
+    margin-top: .5rem;
+  }
+  .
+
+Hosam Asad, [21/6/2026 4:20 ص]
+order-submit:hover { background: var(--gold-lt); transform: translateY(-2px); }
+  .order-info { display: flex; flex-direction: column; gap: 2rem; padding-top: 1rem; }
+  .info-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .info-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .info-item h4 { color: var(--gold-lt); margin-bottom: .25rem; font-size: 1rem; }
+  .info-item p { color: rgba(255,255,255,.5); font-size: .9rem; font-weight: 300; line-height: 1.7; }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: var(--smoke); text-align: center; }
+  .testimonials .section-title { margin-bottom: 3rem; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    text-align: right;
+  }
+  .review-card {
+    background: #fff; border-radius: 4px; padding: 1.8rem;
+    border: 1px solid rgba(184,134,11,.12);
+  }
+  .stars { color: var(--gold-lt); font-size: 1rem; letter-spacing: 2px; margin-bottom: 1rem; }
+  .review-text { font-size: .9rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; }
+  .reviewer { font-weight: 700; font-size: .85rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    color: rgba(255,255,255,.4);
+    text-align: center;
+    padding: 2.5rem 5vw;
+    font-size: .85rem;
+    border-top: 1px solid rgba(184,134,11,.2);
+  }
+  footer span { color: var(--gold-lt); }
+
+  /* ─── CART BADGE ─── */
+  .cart-btn {
+    position: fixed; bottom: 2rem; left: 2rem;
+    background: var(--gold); color: var(--charcoal);
+    border: none; border-radius: 100px;
+    padding: .75rem 1.5rem; font-family: 'Cairo', sans-serif;
+    font-size: .9rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(184,134,11,.4);
+    display: flex; align-items: center; gap: .5rem;
+    transition: transform .2s, box-shadow .2s;
+    z-index: 99;
+  }
+  .cart-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(184,134,11,.5); }
+  .cart-count {
+    background: var(--charcoal); color: var(--gold-lt);
+    border-radius: 50%; width: 22px; height: 22px;
+    font-size: .75rem; display: grid; place-items: center;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 5vw;
+    opacity: .3;
+  }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--charcoal); color: #fff;
+    padding: .9rem 1.5rem; border-radius: 4px;
+    border-right: 3px solid var(--gold-lt);
+    font-size: .9rem; transform: translateX(200%);
+    transition: transform .3s; z-index: 200;
+  }
+  .toast.show { transform: translateX(0); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    .about { grid-template-columns: 1fr; }
+    .about-img { aspect-ratio: 16/9; font-size: 4rem; }
+    .order-section { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .stats { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">مطعم حسام</div>
+  <ul class="nav-links">
+    <li><a href="#about">عن المطعم</a></li>
+    <li><a href="#menu">القائمة</a></li>
+    <li><a href="#order">اطلب الآن</a></li>
+    <li><a href="#reviews">آراء العملاء</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <p class="hero-eyebrow">أصالة الطعم الشعبي منذ ١٩٩٥</p>
+    <h1>مطعم<br><span>حسام</span></h1>
+    <p class="hero-sub">وجبات شعبية أصيلة بأيدٍ ماهرة — كل طبق حكاية من المطبخ العربي الكريم</p>
+    <div class="btn-group">
+      <a href="#menu" class="btn btn-primary">اكتشف القائمة</a>
+      <a href="#order" class="btn btn-outline">اطلب الآن</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img">🍖</div>
+  <div>
+    <span class="section-label">قصتنا</span>
+    <h2 class="section-title">طعم الأصالة في كل لقمة</h2>
+    <p class="section-desc">
+      مطعم حسام وجهتك الأولى للأكل الشعبي الأصيل. نقدّم أشهى المأكولات التراثية
+
+Hosam Asad, [21/6/2026 4:20 ص]
+المُعدّة بأفضل المكونات الطازجة وبوصفات متوارثة تُرضي الذوق وتُغذّي الجسم.
+      من الكبسة والمندي إلى المظبي والهريس — كل طبق يحمل دفء المطبخ العربي الأصيل.
+    </p>
+    <div class="stats">
+      <div>
+        <span class="stat-num">+٣٠</span>
+        <span class="stat-label">سنة خبرة</span>
+      </div>
+      <div>
+        <span class="stat-num">+٥٠</span>
+        <span class="stat-label">طبق شعبي</span>
+      </div>
+      <div>
+        <span class="stat-num">+٢٠٠٠</span>
+        <span class="stat-label">عميل سعيد</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-header">
+    <div>
+      <span class="section-label">قائمة الطعام</span>
+      <h2 class="section-title">اختر ما يشتهيه قلبك</h2>
+      <div class="menu-tabs">
+        <button class="tab active" onclick="filterMenu(this,'all')">الكل</button>
+        <button class="tab" onclick="filterMenu(this,'rice')">أطباق أرز</button>
+        <button class="tab" onclick="filterMenu(this,'meat')">مشويات</button>
+        <button class="tab" onclick="filterMenu(this,'soup')">حساء وشوربات</button>
+        <button class="tab" onclick="filterMenu(this,'sides')">مقبلات</button>
+      </div>
+    </div>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ORDER -->
+<section class="order-section" id="order">
+  <div>
+    <span class="section-label">اطلب الآن</span>
+    <h2 class="section-title">وصّلنالك على بابك</h2>
+    <p class="section-desc">أدخل طلبك وسنتولى توصيله إليك طازجًا وساخنًا في أسرع وقت ممكن.</p>
+    <div class="order-info" style="margin-top:2.5rem;">
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div>
+          <h4>أوقات العمل</h4>
+          <p>السبت – الخميس: ١٢ ظهرًا – ١٢ منتصف الليل<br>الجمعة: ١ عصرًا – ١٢ منتصف الليل</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <h4>تواصل معنا</h4>
+          <p>+20 1031433639<br>متاحون للتوصيل والحجوزات</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <h4>موقعنا</h4>
+          <p>شارع طلبة عويضة<br>مدة التوصيل: ٣٠–٤٥ دقيقة</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="order-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>الاسم الكريم</label>
+          <input type="text" placeholder="محمد أحمد">
+        </div>
+        <div class="form-group">
+          <label>رقم الهاتف</label>
+          <input type="tel" placeholder="05X XXXX XXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>العنوان</label>
+        <input type="text" placeholder="الحي، الشارع، رقم المبنى">
+      </div>
+      <div class="form-group">
+        <label>نوع الطلب</label>
+        <select>
+          <option>توصيل للمنزل</option>
+          <option>استلام من المطعم</option>
+          <option>حجز طاولة</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>ملاحظات خاصة (اختياري)</label>
+        <textarea placeholder="مثال: بدون بهارات حارة، حلال..."></textarea>
+      </div>
+      <button class="order-submit" onclick="submitOrder()">🛵 أرسل الطلب</button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REVIEWS -->
+<section class="testimonials" id="reviews">
+  <span class="section-label">آراء عملائنا</span>
+  <h2 class="section-title">ماذا يقولون عنّا؟</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">أفضل كبسة جربتها في حياتي! الأرز منكّه بشكل مثالي واللحم يذوب في الفم. سأطلب مرة أخرى بالتأكيد.</p>
+      <span class="reviewer">— عبدالله العمري</span>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">التوصيل سريع والأكل وصل ساخن. المندي رائع والكمية وفيرة بسعر معقول جدًا. شكرًا مطعم حسام!</p>
+      <span class="reviewer">— نورة السعيد</span>
+
+Hosam Asad, [21/6/2026 4:20 ص]
+</div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p class="review-text">الحريسة عندهم لا مثيل لها! تذكّرني بطعم بيت جدتي. أتمنى لو يفتحون فرعًا في حينا.</p>
+      <span class="reviewer">— سلطان الحربي</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© ٢٠٢٦ <span>مطعم حسام</span> — جميع الحقوق محفوظة</p>
+  <p style="margin-top:.5rem;">صُنع بـ ❤️ للأكل الشعبي الأصيل</p>
+</footer>
+
+<!-- CART -->
+<button class="cart-btn" onclick="scrollToOrder()">
+  🛒 السلة
+  <span class="cart-count" id="cartCount">0</span>
+</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const MENU_ITEMS = [
+  { id:1, name:'كبسة لحم', desc:'أرز بسمتي مع لحم عجل طري مطبوخ على نار هادئة بتوابل خاصة', price:'٤٥ ر.س', emoji:'🍖', cat:'rice' },
+  { id:2, name:'مندي دجاج', desc:'دجاج مدخّن في التنور مع أرز منكّه بالزعفران وبهارات المندي', price:'٣٥ ر.س', emoji:'🍗', cat:'rice' },
+  { id:3, name:'مظبي خروف', desc:'خروف كامل مطهو ببطء مع البهارات العربية حتى يصبح طريًا', price:'٩٠ ر.س', emoji:'🐑', cat:'meat' },
+  { id:4, name:'مشويات مشكّلة', desc:'تشكيلة من الشيش طاووق، الكفتة، والتندوري مع الخبز والصلصة', price:'٥٥ ر.س', emoji:'🍢', cat:'meat' },
+  { id:5, name:'هريس', desc:'قمح مهروس مع الدجاج والسمن البلدي — الطبق التراثي الأصيل', price:'٢٥ ر.س', emoji:'🥣', cat:'soup' },
+  { id:6, name:'شوربة عدس', desc:'عدس أصفر مطبوخ بالكمون والزيت والليمون — دافئ ومغذٍّ', price:'١٥ ر.س', emoji:'🍲', cat:'soup' },
+  { id:7, name:'سلطة فتوش', desc:'خضروات طازجة مع الخبز المقرمش وعصير الرمان والليمون', price:'١٢ ر.س', emoji:'🥗', cat:'sides' },
+  { id:8, name:'حمص بالطحينة', desc:'حمص ناعم بالطحينة وزيت الزيتون وبودرة الفلفل الحلو', price:'١٠ ر.س', emoji:'🫙', cat:'sides' },
+];
+
+let cartCount = 0;
+
+function renderMenu(filter = 'all') {
+  const grid = document.getElementById('menuGrid');
+  const items = filter === 'all' ? MENU_ITEMS : MENU_ITEMS.filter(i => i.cat === filter);
+  grid.innerHTML = items.map(item => `
+    <div class="menu-card">
+      <div class="menu-card-img">${item.emoji}</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">${item.name}</div>
+        <div class="menu-card-desc">${item.desc}</div>
+        <div class="menu-card-footer">
+          <span class="price">${item.price}</span>
+          <button class="add-btn" onclick="addToCart('${item.name}')">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterMenu(btn, cat) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(cat);
+}
+
+function addToCart(name) {
+  cartCount++;
+  document.getElementById('cartCount').textContent = cartCount;
+  showToast(`✅ تمت إضافة "${name}" للسلة`);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function scrollToOrder() {
+  document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+}
+
+function submitOrder() {
+  showToast('🎉 تم إرسال طلبك! سنتواصل معك قريبًا');
+}
+
+renderMenu();
+</script>
+</body>
+</html>
